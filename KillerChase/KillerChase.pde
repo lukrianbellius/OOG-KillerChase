@@ -26,6 +26,5 @@ void draw() {
   time += 1;
   background(147,109,74);
   path.setRocks(time, rockLocTemp, rockPosTemp, pebl, speedMove);
-  path.setBoulders(time, speedMove, boldLocTemp, boldr);
-  //println(frameCount);
+  path.setBoulders(speedMove, boldLocTemp, boldr);
 }

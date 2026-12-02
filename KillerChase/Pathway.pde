@@ -21,19 +21,21 @@ class Pathway {
     pebl = loadImage("pebble.png");
   }
   
-  void setBoulders(int time, float speed, FloatList boldLoc, PImage boldr) {
+  void setBoulders(float speed, FloatList boldLoc, PImage boldr) {
     boldr.resize(200, 200);
-    if (time > spawnTime2) {
-      boldLoc.set(boldrs, height+100);
-      spawnTime2 += 15;
+    int place = 0;
+    while (boldrs < 12) {
+      boldLoc.set(boldrs, place);
+      place += 50;
       boldrs++;
     }
+      
     for (int ig = 0; ig < boldLoc.size(); ig++) {
       image(boldr, width, boldLoc.get(ig));
       image(boldr, 0, boldLoc.get(ig));
       boldLoc.sub(ig, speed);
       if(boldLoc.get(ig) < -100) {
-        boldLoc.remove(ig);
+        boldLoc.set(ig, height+100);
       }
     }
   }
