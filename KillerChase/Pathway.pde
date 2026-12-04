@@ -43,7 +43,7 @@ class Pathway {
   void setRocks(int time, FloatList rockLoc, FloatList rockPos, PImage pebl, float speed) {
     if (time > spawnTime1) {
       rockLoc.set(rocks, height);
-      rockPos.set(rocks, random(50,width-50));
+      rockPos.set(rocks, random(100,width-100));
       spawnTime1 += 100;
       rocks++;
     }

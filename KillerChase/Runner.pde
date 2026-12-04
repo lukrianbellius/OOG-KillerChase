@@ -27,24 +27,24 @@ class Runner {
     position.y = constrain(position.y, height/2+20.0, height/2+150.0);
     position.x = constrain(position.x, 210, width-210);
     if (mLeft == true) {
-      velocity.x = -4.5;
+      velocity.x = -5;
     } 
     else if (mRight == true) {
-      velocity.x = 4.5;
+      velocity.x = 5;
     } else {
       velocity.x = 0;
     }
     
     if (mUp == true) {
-      velocity.y = -4.5;
+      velocity.y = -5;
     } 
     else if (mDown == true) {
-      velocity.y = 4.5;
+      velocity.y = 5;
     } else {
       velocity.y = 0;
     }
-    println(velocity);
     position.add(velocity);
+    //rect(position.x,position.y+handIncrease*20, 120, 120)
     image(runner, position.x, position.y+handIncrease*20);
   }
   
@@ -68,15 +68,13 @@ class Runner {
       fill(247, 204, 141);
     }
     if (isKiller == true) {
-      fill(10);
+      fill(48);
     }
     handRotate += handIncrease;
     if (handRotate >= 0.5) {
-      //handRotate = .49;
       handIncrease *= -1;
     }
     if (handRotate <= -0.5) {
-      //handRotate = -.49;
       handIncrease *= -1;
     }
     pushMatrix();
@@ -89,13 +87,15 @@ class Runner {
     popMatrix();
   }
   
-  //void rage(float time, PImage killer) {
-  //  if (time > 100) {
-      
-      
-  //  }
-  //}
-  
+  float playerPosYT() {
+    return position.y-50;
+  }
+  float playerPosXL() {
+    return position.x-50;
+  }
+  float playerSize() {
+    return 100;
+  }
   
   
   
