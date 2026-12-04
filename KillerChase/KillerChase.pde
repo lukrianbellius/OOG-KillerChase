@@ -1,17 +1,22 @@
 // For the Object Oriented Game, Killer Chase!!
 //float current = 0;
 int time = 0;
-float speedMove = 3;
+float speedMove = 5;
 boolean movingLeft = false;
 boolean movingRight = false;
+boolean movingUp = false;
+boolean movingDown = false;
 FloatList rockLocTemp = new FloatList();
 FloatList rockPosTemp = new FloatList();
 FloatList boldLocTemp = new FloatList();
 PImage pebl;
 PImage boldr;
 PImage playa;
+PImage killa;
+PImage killaMAD;
 Pathway path;
 Runner player;
+Runner killer;
 
 void setup() {
   //For now, may change size later
@@ -23,8 +28,14 @@ void setup() {
   boldr = loadImage("boulder.png");
   playa = loadImage("Player1.png");
   playa.resize(60, 60);
+  killa = loadImage("Killer1.png");
+  killa.resize(64,70);
+  killaMAD = loadImage("KillerAngy.png");
+  killaMAD.resize(65,70);
   player = new Runner(false);
   player.setPos();
+  killer = new Runner(true);
+  killer.setPos();
 }
 
 
@@ -33,9 +44,14 @@ void draw() {
   //image(pebl, 200, 200);
   time += 1;
   background(147,109,74);
+  // Pathway rocks and boulders //
   path.setRocks(time, rockLocTemp, rockPosTemp, pebl, speedMove);
   path.setBoulders(speedMove, boldLocTemp, boldr);
-  player.displayPlayer(playa, movingLeft, movingRight);
+  // Player and Killer, runners //
+  killer.movingHands();
+  killer.displayKiller(time, killa, killaMAD);
+  player.movingHands();
+  player.displayPlayer(playa, movingLeft, movingRight, movingUp, movingDown);
 }
 
 void keyPressed() {
@@ -45,6 +61,12 @@ void keyPressed() {
   if (key == 'd') {
     movingRight = true;
   }
+  if (key == 'w') {
+    movingUp = true;
+  }
+  if (key == 's') {
+    movingDown = true;
+  }
 }
 
 void keyReleased() {
@@ -53,5 +75,11 @@ void keyReleased() {
   }
   if (key == 'd') {
     movingRight = false;
+  }
+  if (key == 'w') {
+    movingUp = false;
+  }
+  if (key == 's') {
+    movingDown = false;
   }
 }
