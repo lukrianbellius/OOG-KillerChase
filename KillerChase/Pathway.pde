@@ -22,11 +22,11 @@ class Pathway {
   }
   
   void setBoulders(float speed, FloatList boldLoc, PImage boldr) {
-    boldr.resize(200, 200);
+    boldr.resize(500, 500);
     int place = 0;
     while (boldrs < 12) {
       boldLoc.set(boldrs, place);
-      place += 50;
+      place += 100;
       boldrs++;
     }
       
@@ -35,7 +35,7 @@ class Pathway {
       image(boldr, 0, boldLoc.get(ig));
       boldLoc.sub(ig, speed);
       if(boldLoc.get(ig) < -100) {
-        boldLoc.set(ig, height+100);
+        boldLoc.set(ig, height+95);
       }
     }
   }

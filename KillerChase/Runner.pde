@@ -6,7 +6,7 @@ class Runner {
   float handIncrease;
   
   Runner(boolean tempKiller) {
-    position = new PVector(width/2, -40);
+    position = new PVector(width/2, 0);
     velocity = new PVector(0,0);
     isKiller = tempKiller;
     handRotate = 0;
@@ -19,46 +19,46 @@ class Runner {
       position.y = height/2+50.0;
     }
     if(isKiller == true) {
-      position.y = 0;
+      position.y = -40;
     }
   }
  
   void displayPlayer(PImage runner, boolean mLeft, boolean mRight, boolean mUp, boolean mDown) {
-    position.y = constrain(position.y, height/2+30.0, height/2+70.0);
-    position.x = constrain(position.x, 100, width-100);
+    position.y = constrain(position.y, height/2+20.0, height/2+150.0);
+    position.x = constrain(position.x, 210, width-210);
     if (mLeft == true) {
-      velocity.x = -2.5;
+      velocity.x = -4.5;
     } 
     else if (mRight == true) {
-      velocity.x = 2.5;
+      velocity.x = 4.5;
     } else {
       velocity.x = 0;
     }
     
     if (mUp == true) {
-      velocity.y = -2.5;
+      velocity.y = -4.5;
     } 
     else if (mDown == true) {
-      velocity.y = 2.5;
+      velocity.y = 4.5;
     } else {
       velocity.y = 0;
     }
     println(velocity);
     position.add(velocity);
-    image(runner, position.x, position.y+handIncrease);
+    image(runner, position.x, position.y+handIncrease*20);
   }
   
   void displayKiller(int time, PImage runner, PImage runner2) {
       position.add(velocity);
-      if(position.y >= 50) {
+      if(position.y >= 100) {
         velocity.y = 0;
       } else {
         velocity.y = 0.5;
       }
     if (time > 200) {
-      image(runner2, position.x, position.y+handIncrease);
+      image(runner2, position.x, position.y+handIncrease*20);
     } else {
-      image(runner, position.x, position.y+handIncrease);
+      image(runner, position.x, position.y+handIncrease*20);
     }
   }
   
@@ -83,9 +83,9 @@ class Runner {
     translate(position.x,position.y+10);
     rotate(handRotate);
     stroke(0);
-    strokeWeight(2);
-    ellipse(35, 0, 15, 15);
-    ellipse(-35, 0, 15, 15);
+    strokeWeight(3);
+    ellipse(70, 0, 30, 30);
+    ellipse(-70, 0, 30, 30);
     popMatrix();
   }
   
