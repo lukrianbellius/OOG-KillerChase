@@ -1,4 +1,5 @@
 class Knives {
+  // Variables, Vectors, and Images
   PVector location;
   PVector velocity;
   PVector acceleration;
@@ -12,6 +13,8 @@ class Knives {
   int sizeH;
   boolean startupIsPlaying;
   boolean sendIsPlaying;
+  
+  // Most knives values are preset, so that they can be easily used hundreds of times
   Knives(PImage tempKnife, PImage tempCaut, SoundFile tempStart, SoundFile tempSend) {
     location = new PVector(0,height/4);
     velocity = new PVector(0,3);
@@ -28,9 +31,11 @@ class Knives {
     sendIsPlaying = false;
   }
   
+  // Places knife in a specific position and launches them after a set period of time
   void place(int number, float reactTime) {
     fill(255);
     timeSpent += timeIncrease;
+    // Startup SFX
     if (startupIsPlaying == false) {
       kniveStart.play(1.0, 0.5);
     }
@@ -38,12 +43,15 @@ class Knives {
     if (timeSpent >= reactTime) {
       location.add(velocity);
       velocity.add(acceleration);
+      // Send SFX
       if (sendIsPlaying == false) {
         kniveSend.play(0.75, 0.5);
       }
       sendIsPlaying = true;
     }
+    // number decides which lane the knives are in
     if (number == 0) {
+       // Spawns knives and Hitbox
       location.x = width/2-122.5;
       if(timeSpent < reactTime) {
       fill(237, 72, 57, 125);
@@ -52,6 +60,7 @@ class Knives {
       image(cautionPic, location.x, location.y+175);
       }
     }
+
     else if (number == 1) {
       location.x = width/2-368;
     }
@@ -70,6 +79,7 @@ class Knives {
     }
   }
     
+  // Functions for returning values to Main
   float hitBoxPosYT() {
     return location.y-sizeH/2;
   }

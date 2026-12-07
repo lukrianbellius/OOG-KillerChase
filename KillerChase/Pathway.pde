@@ -1,4 +1,5 @@
 class Pathway {
+  //Variables and Vectors
   PVector location;
   PVector velocity;
   PVector location2;
@@ -9,7 +10,7 @@ class Pathway {
   int rocks;
   int boldrs;
   
-  
+  // Sets locations and times for pathway objects
   Pathway() {
     location = new PVector(0,0);
     location2 = new PVector(width, 0);
@@ -21,6 +22,7 @@ class Pathway {
     pebl = loadImage("pebble.png");
   }
   
+  // Spawns boulders on the side at the start, then places them over and over at the bottom forever
   void setBoulders(float speed, FloatList boldLoc, PImage boldr) {
     boldr.resize(500, 500);
     int place = 0;
@@ -33,15 +35,17 @@ class Pathway {
     for (int ig = 0; ig < boldLoc.size(); ig++) {
       image(boldr, width, boldLoc.get(ig));
       image(boldr, 0, boldLoc.get(ig));
+      // Moves boulders upward, simulates movement
       boldLoc.sub(ig, speed);
       if(boldLoc.get(ig) < -100) {
         boldLoc.set(ig, height+95);
       }
     }
   }
-  
+  // Spawns 1 rock every 100 frames infinitely
   void setRocks(int time, FloatList rockLoc, FloatList rockPos, PImage pebl, float speed) {
     if (time > spawnTime1) {
+      //Sets the rock at the bottom and moves it upward
       rockLoc.set(rocks, height);
       rockPos.set(rocks, random(100,width-100));
       spawnTime1 += 100;

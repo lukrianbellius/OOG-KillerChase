@@ -1,15 +1,16 @@
 // For the Object Oriented Game, Killer Chase!!
 
 // HEADPHONES RECOMMENDED!! (Unless you wanna blast music and sfx into the room)
-// WASD to move, arcade controls and resolution
+// WASD to move, R to reset when gameOver, arcade controls and resolution
 
-//float current = 0;
 import processing.sound.*;
 
+// Variables and images and more
 int time = 0;
 float speedMove = 8;
 float reactTime = 7.5;
-boolean isHitting;
+boolean isHitting = false;
+boolean victory = false;
 boolean movingLeft = false;
 boolean movingRight = false;
 boolean movingUp = false;
@@ -29,7 +30,8 @@ PImage killaMAD;
 PImage knives;
 PImage caution;
 PImage dead;
-int i = 0;
+PImage gg;
+//int i = 0;
 
 Pathway path;
 Runner player;
@@ -42,7 +44,7 @@ SoundFile knivesStart;
 SoundFile knivesSend;
 
 void setup() {
-  //For now, may change size later
+  // Setting resolutions, loading images, and positioning Runners
   size(1280, 1024);
   path = new Pathway();
   background(147, 109, 74);
@@ -62,6 +64,7 @@ void setup() {
   caution = loadImage("Caution.png");
   caution.resize(110, 110);
   dead = loadImage("youDed.png");
+  gg = loadImage("goodGame.png");
   player = new Runner(false);
   player.setPos();
   killer = new Runner(true);
@@ -82,16 +85,18 @@ void setup() {
 void draw() {
   imageMode(CENTER);
   rectMode(CENTER);
-  //image(pebl, 200, 200);
+  
+  // game only runs if the game isn't Over
   if (gameOver == false) {
+  //Time increases every frame
   time += 1;
   background(147, 109, 74);
   stroke(117, 79, 44);
   strokeWeight(6);
+  // Pathway, rocks, and boulders //
   line(width/2, 0, width/2, height);
   line(width/2-245, 0, width/2-245, height);
   line(width/2+245, 0, width/2+245, height);
-  // Pathway rocks and boulders //
   path.setRocks(time, rockLocTemp, rockPosTemp, pebl, speedMove);
   path.setBoulders(speedMove, boldLocTemp, boldr);
   // Player and Killer, runners //
@@ -100,7 +105,7 @@ void draw() {
   player.movingHands();
   player.displayPlayer(playa, playaWORRY, time, movingLeft, movingRight, movingUp, movingDown);
   
-  // All the knives in sequence //
+  // ALL the knives in sequence, there's 105 of them //
   if (time >= 150) {
     knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
     knivos.get(0).place(0, reactTime);
@@ -309,18 +314,178 @@ void draw() {
       knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
       knivos.get(58).place(3, reactTime);
   }  
-  
-  
-    if(time >= 2950) {
+    if (time >= 3540) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(59).place(4, reactTime);
+  }  
+    if (time >= 3580) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(60).place(1, reactTime);
+      knivos.get(61).place(3, reactTime);
+  }  
+    if (time >= 3620) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(62).place(2, reactTime);
+      knivos.get(63).place(4, reactTime);
+  }  
+    if (time >= 3660) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(64).place(3, reactTime);
+  }  
+    if (time >= 3700) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(65).place(1, reactTime);
+      knivos.get(66).place(4, reactTime);
+  }  
+    if (time >= 3740) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(67).place(2, reactTime);
+  }  
+    if (time >= 3780) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(68).place(3, reactTime);
+      knivos.get(69).place(4, reactTime);
+  }  
+    if (time >= 3820) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(70).place(1, reactTime);
+  }  
+    if (time >= 3840) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(71).place(2, reactTime);
+  }  
+    if (time >= 3860) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(72).place(3, reactTime);
+  }  
+    if (time >= 3900) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(73).place(4, reactTime);
+  }  
+    if (time >= 3920) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(74).place(3, reactTime);
+  }  
+    if (time >= 3940) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(75).place(2, reactTime);
+  }  
+    if (time >= 3980) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(77).place(3, reactTime);
+  }  
+    if (time >= 4000) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(78).place(1, reactTime);
+  }  
+    if (time >= 4020) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(79).place(4, reactTime);
+  }  
+    if (time >= 4060) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(80).place(2, reactTime);
+      knivos.get(81).place(4, reactTime);
+  }  
+    if (time >= 4140) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(82).place(1, reactTime);
+      knivos.get(83).place(2, reactTime);
+      knivos.get(84).place(4, reactTime);
+    }
+    if (time >= 4300) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(85).place(1, reactTime);
+      knivos.get(86).place(3, reactTime);
+      knivos.get(87).place(4, reactTime);
+    }
+    if (time >= 4460) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(88).place(1, reactTime);
+      knivos.get(89).place(2, reactTime);
+      knivos.get(90).place(3, reactTime);
+    }
+    if (time >= 4620) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(91).place(2, reactTime);
+      knivos.get(92).place(3, reactTime);
+      knivos.get(93).place(4, reactTime);
+    }
+    if (time >= 4780) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(94).place(1, reactTime);
+      knivos.get(95).place(2, reactTime);
+    }
+    if (time >= 4820) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(96).place(3, reactTime);
+      knivos.get(97).place(4, reactTime);
+    }
+    if (time >= 4920) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(98).place(1, reactTime);
+      knivos.get(99).place(3, reactTime);
+      knivos.get(100).place(4, reactTime);
+    }
+    if (time >= 4960) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(101).place(2, reactTime);
+    }  
+    if (time >= 5060) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(102).place(4, reactTime);
+    }  
+    if (time >= 5100) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(103).place(3, reactTime);
+    }  
+    if (time >= 5140) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(104).place(1, reactTime);
+    }  
+    if (time >= 5180) {
+      knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
+      knivos.get(105).place(2, reactTime);
+    }  
+    
+    // Halfway, sprites change and screen turns red
+    if (time >= 2950 && time < 4100) {
       fill(230, 0, 0, 75);
       rect(width/2, height/2, width, height);
       speedMove = 12;
       reactTime = 2.5;
-
  }
-}
+    // Red screen disappears, sprites stay (almost reset)
+    if (time >= 4140) {
+      speedMove = 12;
+      reactTime = 7.5;
+    }
+    // Player Wins if they last long enough
+    if (time >= 5400) {
+      gameOver = true;
+      victory = true;
+    }
+
 
   //
+  // Collision hitboxes for knives and Player, if they are hit they Lose
   for (int ig = 0; ig < knivos.size(); ig++) {
     if (player.playerPosXL() + player.playerSize() > knivos.get(ig).hitBoxPosXL() && player.playerPosXL() < knivos.get(ig).hitBoxPosXL() + knivos.get(ig).hitBoxSizeW() 
     && player.playerPosYT() + player.playerSize() > knivos.get(ig).hitBoxPosYT() && player.playerPosYT() < knivos.get(ig).hitBoxPosYT() + knivos.get(ig).hitBoxSizeH()) {
@@ -328,19 +493,28 @@ void draw() {
      gameOver = true;
     } 
   }
+  } else {
+    // When the game is Over
     if (gameOver == true) {
     backgroundMusic.stop();
     
+    // If they are hit by a knife
     if(isHitting == true) {
       fill(200, 0, 0);
       rect(width/2, height/2, 5000, 5000);
       image(dead, width/2, height/2);
     }
-  
+    // If they lasted to the end
+    if(victory == true) {
+      fill(255);
+      rect(width/2, height/2, 5000, 5000);
+      image(gg, width/2, height/2);
+    }
+    }
   }
 }
 
-
+// Movement controls, WASD to move, R to reset game
 void keyPressed() {
   if (key == 'a') {
     movingLeft = true;
@@ -353,6 +527,19 @@ void keyPressed() {
   }
   if (key == 's') {
     movingDown = true;
+  }
+  if (gameOver == true) {
+  if (key == 'r') {
+    knivos.clear();
+    gameOver = false;
+    time = 0;
+    speedMove = 8;
+    reactTime = 7.5;
+    isHitting = false;
+    victory = false;
+    backgroundMusic.play();
+    backgroundMusic.amp(0.4);
+  }
   }
 }
 

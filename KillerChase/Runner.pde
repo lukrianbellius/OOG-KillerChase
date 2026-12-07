@@ -1,10 +1,12 @@
 class Runner {
+  // Variables and Vectors
   PVector position;
   PVector velocity;
   boolean isKiller;
   float handRotate;
   float handIncrease;
   
+  // Spawns each runner and decides if they are the Killer or Player
   Runner(boolean tempKiller) {
     position = new PVector(width/2, 0);
     velocity = new PVector(0,0);
@@ -14,6 +16,7 @@ class Runner {
     
   }
   
+  //Sets the spawn position of the runners
   void setPos() {
     if(isKiller == false) {
       position.y = height/2+50.0;
@@ -23,21 +26,24 @@ class Runner {
     }
   }
  
+ // Sets the position of the player that can move side to side
   void displayPlayer(PImage runner, PImage runner2, int time, boolean mLeft, boolean mRight, boolean mUp, boolean mDown) {
     position.y = constrain(position.y, height/2+20.0, height/2+150.0);
     position.x = constrain(position.x, 210, width-210);
+    // For every direction, their respective button moves player there
     if (mLeft == true) {
+      // At halfway, speed increases
       if (time >= 2950) {
-        velocity.x = -8.5;
+        velocity.x = -9.5;
       } else {
-      velocity.x = -5.5;
+      velocity.x = -6;
       }
     } 
     else if (mRight == true) {
       if (time >= 2950) {
-        velocity.x = 8.5;
+        velocity.x = 9.5;
       } else {
-      velocity.x = 5.5;
+      velocity.x = 6;
       }
     } else {
       velocity.x = 0;
@@ -45,22 +51,23 @@ class Runner {
     
     if (mUp == true) {
       if (time >= 2950) {
-        velocity.y = -8.5;
+        velocity.y = -9.5;
       } else {
-      velocity.y = -5.5;
+      velocity.y = -6;
       }
     } 
     else if (mDown == true) {
       if (time >= 2950) {
-        velocity.y = 8.5;
+        velocity.y = 9.5;
       } else {
-      velocity.y = 5.5;
+      velocity.y = 6;
       }
     } else {
       velocity.y = 0;
     }
     position.add(velocity);
-    //rect(position.x,position.y+handIncrease*20, 120, 120)
+    
+    // Changes sprite halfway, 'Worried'
     if (time >= 2950) {
       image(runner2, position.x, position.y+handIncrease*20);
     } else {
@@ -68,13 +75,20 @@ class Runner {
     }
   }
   
+  // Sets the position of the Killer
   void displayKiller(int time, PImage runner, PImage runner2) {
+    // Spawns at the top and slowly moves down at the start
+    if (time == 0) {
+      position.y = 0;
+    }
       position.add(velocity);
+      // Stops moving at 100
       if(position.y >= 100) {
         velocity.y = 0;
       } else {
         velocity.y = 0.5;
       }
+    // Changes sprite halfway, 'Enraged'
     if (time >= 2950) {
       image(runner2, position.x, position.y+handIncrease*20);
     } else {
@@ -82,7 +96,7 @@ class Runner {
     }
   }
   
-  
+  // Rotates 2 ellipses next to the runners to simulate hands
   void movingHands() {
     if (isKiller == false) {
       fill(247, 204, 141);
@@ -90,6 +104,7 @@ class Runner {
     if (isKiller == true) {
       fill(48);
     }
+    // handRotate is either increasing up or down, depending on handIncrease
     handRotate += handIncrease;
     if (handRotate >= 0.5) {
       handIncrease *= -1;
@@ -97,6 +112,7 @@ class Runner {
     if (handRotate <= -0.5) {
       handIncrease *= -1;
     }
+    // Rotates the ellipses accord to handRotate
     pushMatrix();
     translate(position.x,position.y+10);
     rotate(handRotate);
@@ -107,14 +123,15 @@ class Runner {
     popMatrix();
   }
   
+  // Functions for returning values to Main
   float playerPosYT() {
-    return position.y-50;
+    return position.y-45;
   }
   float playerPosXL() {
-    return position.x-50;
+    return position.x-45;
   }
   float playerSize() {
-    return 100;
+    return 90;
   }
   
   
