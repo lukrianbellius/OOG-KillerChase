@@ -23,6 +23,7 @@ PImage killa;
 PImage killaMAD;
 PImage knives;
 PImage caution;
+PImage dead;
 int i = 0;
 
 Pathway path;
@@ -53,6 +54,7 @@ void setup() {
   knives.resize(215, 120);
   caution = loadImage("Caution.png");
   caution.resize(110, 110);
+  dead = loadImage("youDed.png");
   player = new Runner(false);
   player.setPos();
   killer = new Runner(true);
@@ -121,8 +123,9 @@ void draw() {
     backgroundMusic.stop();
     
     if(isHitting == true) {
-      fill(255, 0, 0);
+      fill(200, 0, 0);
       rect(width/2, height/2, 5000, 5000);
+      image(dead, width/2, height/2);
     }
   
   }
