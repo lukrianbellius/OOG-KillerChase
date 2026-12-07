@@ -482,7 +482,9 @@ void draw() {
       gameOver = true;
       victory = true;
     }
-
+  fill(180, 0, 0);
+  textSize(100);
+  text("RUN!!!", width-300, height-50);
 
   //
   // Collision hitboxes for knives and Player, if they are hit they Lose
@@ -529,6 +531,7 @@ void keyPressed() {
     movingDown = true;
   }
   if (gameOver == true) {
+    // Pressing R restarts the game, only if its Over though
   if (key == 'r') {
     knivos.clear();
     gameOver = false;
