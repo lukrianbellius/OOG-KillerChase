@@ -1,14 +1,21 @@
 // For the Object Oriented Game, Killer Chase!!
 //float current = 0;
+import processing.sound.*;
+
 int time = 0;
 float speedMove = 8;
+float reactTime = 10;
+boolean isHitting;
 boolean movingLeft = false;
 boolean movingRight = false;
 boolean movingUp = false;
 boolean movingDown = false;
+boolean gameOver = false;
+
 FloatList rockLocTemp = new FloatList();
 FloatList rockPosTemp = new FloatList();
 FloatList boldLocTemp = new FloatList();
+
 PImage pebl;
 PImage boldr;
 PImage playa;
@@ -17,13 +24,16 @@ PImage killaMAD;
 PImage knives;
 PImage caution;
 int i = 0;
+
 Pathway path;
 Runner player;
 Runner killer;
-Knives test;
+
 ArrayList<Knives> knivos = new ArrayList<Knives>();
-float reactTime = 10;
-boolean isHitting;
+
+SoundFile backgroundMusic;
+SoundFile knivesStart;
+SoundFile knivesSend;
 
 void setup() {
   //For now, may change size later
@@ -47,7 +57,14 @@ void setup() {
   player.setPos();
   killer = new Runner(true);
   killer.setPos();
-  test = new Knives(knives, knives);
+
+  backgroundMusic = new SoundFile(this, "iwonderwatsonTV.wav");
+  // 'i wonder wats on tv' made by @ROSCATASTIC with assistance from @rknv for PWNed BY 14:00 OST
+  knivesStart = new SoundFile(this, "swordStartup.mp3");
+  knivesSend = new SoundFile(this, "swordSend.mp3");
+  // Sound effects from Roblox
+  backgroundMusic.play();
+  backgroundMusic.amp(0.2);
 }
 
 
@@ -55,6 +72,7 @@ void draw() {
   imageMode(CENTER);
   rectMode(CENTER);
   //image(pebl, 200, 200);
+  if (gameOver == false) {
   time += 1;
   background(147, 109, 74);
   stroke(117, 79, 44);
@@ -73,21 +91,21 @@ void draw() {
   
   // All the knives in sequence //
   if (time >= 100) {
-    knivos.add(new Knives(knives, caution));
+    knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
     knivos.get(0).place(0, reactTime);
   }
   if (time >= 250) {
     i++;
-    knivos.add(new Knives(knives, caution));
+    knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
     knivos.get(1).place(1, reactTime);
   }
   if (time >= 400) {
-    knivos.add(new Knives(knives, caution));
+    knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
     knivos.get(2).place(3, reactTime);
     i++;
   }
   if (time >= 550) {
-    knivos.add(new Knives(knives, caution));
+    knivos.add(new Knives(knives, caution, knivesStart, knivesSend));
     knivos.get(3).place(4, reactTime);
     i++;
   }
@@ -96,12 +114,17 @@ void draw() {
     if (player.playerPosXL() + player.playerSize() > knivos.get(ig).hitBoxPosXL() && player.playerPosXL() < knivos.get(ig).hitBoxPosXL() + knivos.get(ig).hitBoxSizeW() 
     && player.playerPosYT() + player.playerSize() > knivos.get(ig).hitBoxPosYT() && player.playerPosYT() < knivos.get(ig).hitBoxPosYT() + knivos.get(ig).hitBoxSizeH()) {
      isHitting = true;
+     gameOver = true;
     } 
   }
-  println(isHitting);
-  if(isHitting == true) {
-    fill(255, 0, 0);
-    rect(width/2, height/2, 5000, 5000);
+  } if (gameOver == true) {
+    backgroundMusic.stop();
+    
+    if(isHitting == true) {
+      fill(255, 0, 0);
+      rect(width/2, height/2, 5000, 5000);
+    }
+  
   }
 }
 

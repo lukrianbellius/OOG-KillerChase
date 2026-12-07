@@ -4,11 +4,15 @@ class Knives {
   PVector acceleration;
   PImage knifePic;
   PImage cautionPic;
+  SoundFile kniveStart;
+  SoundFile kniveSend;
   float timeSpent;
   float timeIncrease;
   int sizeW;
   int sizeH;
-  Knives(PImage tempKnife, PImage tempCaut) {
+  boolean startupIsPlaying;
+  boolean sendIsPlaying;
+  Knives(PImage tempKnife, PImage tempCaut, SoundFile tempStart, SoundFile tempSend) {
     location = new PVector(0,height/4);
     velocity = new PVector(0,3);
     acceleration = new PVector(0,1);
@@ -16,16 +20,28 @@ class Knives {
     timeIncrease = 0.1;
     knifePic = tempKnife;
     cautionPic = tempCaut;
+    kniveStart = tempStart;
+    kniveSend = tempSend;
     sizeW = 230;
     sizeH = 120;
+    startupIsPlaying = false;
+    sendIsPlaying = false;
   }
   
   void place(int number, float reactTime) {
     fill(255);
     timeSpent += timeIncrease;
+    if (startupIsPlaying == false) {
+      kniveStart.play(1.0, 0.5);
+    }
+    startupIsPlaying = true;
     if (timeSpent >= reactTime) {
       location.add(velocity);
       velocity.add(acceleration);
+      if (sendIsPlaying == false) {
+        kniveSend.play(0.75, 0.5);
+      }
+      sendIsPlaying = true;
     }
     if (number == 0) {
       location.x = width/2-122.5;
