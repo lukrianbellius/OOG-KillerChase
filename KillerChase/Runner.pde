@@ -23,29 +23,49 @@ class Runner {
     }
   }
  
-  void displayPlayer(PImage runner, boolean mLeft, boolean mRight, boolean mUp, boolean mDown) {
+  void displayPlayer(PImage runner, PImage runner2, int time, boolean mLeft, boolean mRight, boolean mUp, boolean mDown) {
     position.y = constrain(position.y, height/2+20.0, height/2+150.0);
     position.x = constrain(position.x, 210, width-210);
     if (mLeft == true) {
-      velocity.x = -5;
+      if (time >= 2950) {
+        velocity.x = -8.5;
+      } else {
+      velocity.x = -5.5;
+      }
     } 
     else if (mRight == true) {
-      velocity.x = 5;
+      if (time >= 2950) {
+        velocity.x = 8.5;
+      } else {
+      velocity.x = 5.5;
+      }
     } else {
       velocity.x = 0;
     }
     
     if (mUp == true) {
-      velocity.y = -5;
+      if (time >= 2950) {
+        velocity.y = -8.5;
+      } else {
+      velocity.y = -5.5;
+      }
     } 
     else if (mDown == true) {
-      velocity.y = 5;
+      if (time >= 2950) {
+        velocity.y = 8.5;
+      } else {
+      velocity.y = 5.5;
+      }
     } else {
       velocity.y = 0;
     }
     position.add(velocity);
     //rect(position.x,position.y+handIncrease*20, 120, 120)
+    if (time >= 2950) {
+      image(runner2, position.x, position.y+handIncrease*20);
+    } else {
     image(runner, position.x, position.y+handIncrease*20);
+    }
   }
   
   void displayKiller(int time, PImage runner, PImage runner2) {
@@ -55,7 +75,7 @@ class Runner {
       } else {
         velocity.y = 0.5;
       }
-    if (time > 200) {
+    if (time >= 2950) {
       image(runner2, position.x, position.y+handIncrease*20);
     } else {
       image(runner, position.x, position.y+handIncrease*20);
